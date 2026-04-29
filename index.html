@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Own The Way Race 2026</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Poppins',sans-serif;
+}
+
+body{
+background:#f3f4f6;
+color:#111;
+}
+
+/* PAGE SYSTEM */
+
+.page{
+display:none;
+}
+
+.page.active{
+display:block;
+}
+
+/* BANNER */
+
+.banner img{
+width:100%;
+display:block;
+}
+
+/* HEADER */
+
+.header{
+background:#1565d8;
+color:#fff;
+padding:20px;
+text-align:center;
+}
+
+.header h1{
+font-size:22px;
+}
+
+.header p{
+font-size:13px;
+opacity:0.9;
+}
+
+/* CONTAINER */
+
+.container{
+padding:20px;
+max-width:600px;
+margin:auto;
+}
+
+/* CARD */
+
+.card{
+background:#fff;
+border-radius:15px;
+padding:20px;
+margin-bottom:15px;
+box-shadow:0 5px 15px rgba(0,0,0,0.08);
+}
+
+.card h3{
+margin-bottom:5px;
+}
+
+.info{
+font-size:14px;
+color:#666;
+}
+
+.line{
+border-top:1px dashed #ddd;
+margin:15px 0;
+}
+
+/* PRICE ROW */
+
+.price-row{
+display:flex;
+justify-content:space-between;
+align-items:center;
+}
+
+.price{
+font-size:20px;
+font-weight:700;
+color:#1565d8;
+}
+
+/* COUNTER */
+
+.counter{
+display:flex;
+align-items:center;
+gap:10px;
+}
+
+.btn{
+background:#1565d8;
+color:#fff;
+padding:7px 14px;
+border-radius:8px;
+cursor:pointer;
+}
+
+/* SUBTOTAL */
+
+.subtotal{
+margin-top:15px;
+font-weight:600;
+}
+
+/* BUTTON */
+
+.btn-full{
+width:100%;
+margin-top:15px;
+padding:14px;
+background:#1565d8;
+color:#fff;
+border-radius:10px;
+text-align:center;
+cursor:pointer;
+font-weight:600;
+}
+
+/* FORM */
+
+.form-input{
+width:100%;
+padding:12px;
+margin-top:10px;
+border-radius:8px;
+border:1px solid #ddd;
+}
+
+/* ORDER BOX */
+
+.order-box{
+background:#fff;
+padding:18px;
+border-radius:15px;
+box-shadow:0 5px 15px rgba(0,0,0,0.08);
+}
+
+/* FOOTER */
+
+footer{
+text-align:center;
+padding:20px;
+font-size:12px;
+color:#888;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="banner">
+<img src="banner.jpg">
+</div>
+
+<div class="header">
+<h1>Neverland Project id</h1>
+<p>Lapangan Rampal, Malang</p>
+</div>
+
+<!-- PAGE 1 -->
+
+<div class="page active" id="page1">
+
+<div class="container">
+
+<h2>Kategori Tiket</h2>
+
+<div class="card">
+
+<h3>Presale 2 - Festival Race</h3>
+<div class="info">02 Mei 2026</div>
+
+<div class="line"></div>
+
+<div class="price-row">
+
+<div class="price">Rp 175.000</div>
+
+<div class="counter">
+<div class="btn" onclick="changeQty('presale',-1)">-</div>
+<span id="qty-presale">0</span>
+<div class="btn" onclick="changeQty('presale',1)">+</div>
+</div>
+
+</div>
+</div>
+
+<div class="card">
+
+<h3>Normal - VIP Race</h3>
+<div class="info">02 Mei 2026</div>
+
+<div class="line"></div>
+
+<div class="price-row">
+
+<div class="price">Rp 300.000</div>
+
+<div class="counter">
+<div class="btn" onclick="changeQty('vip',-1)">-</div>
+<span id="qty-vip">0</span>
+<div class="btn" onclick="changeQty('vip',1)">+</div>
+</div>
+
+</div>
+</div>
+
+<div class="subtotal" id="subtotal">
+Subtotal (0 tiket) - Rp 0
+</div>
+
+<div class="btn-full" onclick="nextPage()">
+Lanjut Isi Data
+</div>
+
+</div>
+</div>
+
+<!-- PAGE 2 -->
+
+<div class="page" id="page2">
+
+<div class="container">
+
+<h2>Form Pembelian</h2>
+
+<div class="order-box">
+
+<p id="orderSummary"></p>
+
+<div class="line"></div>
+
+<input class="form-input" id="nama" placeholder="Nama Lengkap">
+
+<input class="form-input" id="wa" placeholder="Nomor WhatsApp">
+
+<input class="form-input" id="email" placeholder="Email">
+
+<textarea class="form-input" id="catatan" placeholder="Catatan tambahan"></textarea>
+
+<div class="btn-full" onclick="goInvoice()">
+Lanjut Pembayaran
+</div>
+
+</div>
+
+</div>
+</div>
+
+<!-- PAGE 3 -->
+
+<div class="page" id="page3">
+
+<div class="container">
+
+<h2>Invoice Pembayaran</h2>
+
+<div class="order-box">
+
+<p id="invoiceNumber"></p>
+
+<div class="line"></div>
+
+<p id="invoiceName"></p>
+<p id="invoiceWA"></p>
+<p id="invoiceTicket"></p>
+<p id="invoiceTotal"></p>
+
+<div class="line"></div>
+
+<h3 style="text-align:center">Scan QRIS</h3>
+
+<img src="qris.png" style="width:100%;max-width:260px;display:block;margin:auto;margin-top:10px;">
+
+<p style="text-align:center;font-size:13px;color:#666;margin-top:10px">
+Silakan scan QRIS untuk melakukan pembayaran
+</p>
+
+<div class="btn-full" onclick="confirmOrder()">
+Saya Sudah Bayar
+</div>
+
+</div>
+
+</div>
+</div>
+
+<footer>
+© 2026 Own The Way Race
+</footer>
+
+<script>
+
+let prices={
+presale:175000,
+vip:300000
+};
+
+let qty={
+presale:0,
+vip:0
+};
+
+function formatRupiah(angka){
+return "Rp "+angka.toString().replace(/\B(?=(\d{3})+(?!\d))/g,".");
+}
+
+function changeQty(type,change){
+
+qty[type]+=change;
+
+if(qty[type]<0){
+qty[type]=0;
+}
+
+document.getElementById("qty-"+type).innerText=qty[type];
+
+updateTotal();
+
+}
+
+function updateTotal(){
+
+let total=0;
+let count=0;
+
+for(let key in qty){
+
+total+=qty[key]*prices[key];
+count+=qty[key];
+
+}
+
+document.getElementById("subtotal").innerText=
+`Subtotal (${count} tiket) - ${formatRupiah(total)}`;
+
+}
+
+function nextPage(){
+
+let total=0;
+let count=0;
+
+for(let key in qty){
+
+total+=qty[key]*prices[key];
+count+=qty[key];
+
+}
+
+if(count===0){
+alert("Silakan pilih tiket terlebih dahulu");
+return;
+}
+
+document.getElementById("page1").classList.remove("active");
+document.getElementById("page2").classList.add("active");
+
+document.getElementById("orderSummary").innerText=
+`Jumlah tiket : ${count}
+Total bayar : ${formatRupiah(total)}`;
+
+}
+
+function generateInvoice(){
+
+return "INV-"+Math.floor(Math.random()*90000+10000);
+
+}
+
+function goInvoice(){
+
+let nama=document.getElementById("nama").value;
+let wa=document.getElementById("wa").value;
+
+if(nama=="" || wa==""){
+alert("Nama dan WhatsApp wajib diisi");
+return;
+}
+
+let total=0;
+let count=0;
+
+for(let key in qty){
+
+total+=qty[key]*prices[key];
+count+=qty[key];
+
+}
+
+let invoice=generateInvoice();
+
+document.getElementById("invoiceNumber").innerText=
+"Invoice : "+invoice;
+
+document.getElementById("invoiceName").innerText=
+"Nama : "+nama;
+
+document.getElementById("invoiceWA").innerText=
+"WhatsApp : "+wa;
+
+document.getElementById("invoiceTicket").innerText=
+"Jumlah tiket : "+count;
+
+document.getElementById("invoiceTotal").innerText=
+"Total bayar : "+formatRupiah(total);
+
+document.getElementById("page2").classList.remove("active");
+document.getElementById("page3").classList.add("active");
+
+}
+
+function confirmOrder(){
+
+let pesan="Saya sudah melakukan pembayaran tiket Own The Way Race";
+
+window.open("https://wa.me/6281234567890?text="+encodeURIComponent(pesan));
+
+}
+
+</script>
+
+</body>
+</html>
